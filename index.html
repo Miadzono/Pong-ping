@@ -270,15 +270,120 @@
     transform: translateY(0);
   }
 
-  /* ---------- ПОДВАЛ ---------- */
-  .footer {
-    padding: 16px 32px;
-    text-align: center;
-    font-size: 12px;
-    color: #64748b;
-    border-top: 1px solid rgba(0, 255, 204, 0.1);
-    letter-spacing: 1px;
-  }
+/* ---------- ПОДВАЛ ---------- */
+.footer {
+  background: linear-gradient(180deg, #050810 0%, #0a0f1e 100%);
+  border-top: 1px solid rgba(0, 255, 204, 0.15);
+  padding: 48px 32px 20px;
+}
+
+.footer-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+
+.footer-col h4 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #00ffcc;
+  margin-bottom: 16px;
+  text-shadow: 0 0 10px rgba(0, 255, 204, 0.4);
+}
+.footer-logo {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #00ffcc;
+  margin-bottom: 12px;
+}
+.footer-desc {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #7a8ba3;
+}
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-col ul a {
+  color: #9fb3c8;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.2s;
+  display: inline-block;
+}
+.footer-col ul a:hover {
+  color: #00ffcc;
+  transform: translateX(4px);
+}
+
+.subscribe {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+}
+.subscribe input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 12px;
+  background: rgba(0, 255, 204, 0.05);
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  border-radius: 8px;
+  color: #e6f1ff;
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s;
+}
+.subscribe input::placeholder { color: #64748b; }
+.subscribe input:focus {
+  border-color: #00ffcc;
+  box-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+}
+.subscribe button {
+  width: 42px;
+  background: #00ffcc;
+  border: none;
+  border-radius: 8px;
+  color: #001a14;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.subscribe button:hover {
+  box-shadow: 0 0 18px rgba(0, 255, 204, 0.7);
+  transform: translateX(2px);
+}
+
+.footer-bottom {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(0, 255, 204, 0.08);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: #64748b;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 780px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 500px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { justify-content: center; text-align: center; }
+}
 </style>
 </head>
 <body>
@@ -316,9 +421,48 @@
   </main>
 
   <!-- ПОДВАЛ -->
-  <footer class="footer">
-    © 2026 Ping Pong Arena — сделано на чистом HTML+CSS
-  </footer>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo">🏓 PING PONG ARENA</div>
+      <p class="footer-desc">Тренируй реакцию. Бей рекорды. Играй в пинг-понг прямо в браузере.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Навигация</h4>
+      <ul>
+        <li><a href="#">Игра</a></li>
+        <li><a href="#">Правила</a></li>
+        <li><a href="#">Рекорды</a></li>
+        <li><a href="#">О проекте</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Комьюнити</h4>
+      <ul>
+        <li><a href="#">Telegram</a></li>
+        <li><a href="#">Discord</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Подписка</h4>
+      <p class="footer-desc">Узнавай о турнирах и обновлениях первым.</p>
+      <form class="subscribe" onsubmit="event.preventDefault()">
+        <input type="email" placeholder="your@email.com" required>
+        <button type="submit" aria-label="Подписаться">→</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Ping Pong Arena</span>
+    <span>Сделано на чистом HTML + CSS</span>
+  </div>
+</footer>
 
 </body>
 </html>
