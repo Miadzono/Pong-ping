@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Пинг-понг</title>
+<style>
+  body { margin:0; height:100vh; display:flex; justify-content:center; align-items:center;
+         background:#111; font-family:monospace; }
+  .court { position:relative; width:600px; height:360px; border:4px solid #fff;
+           background:#0a2a1a; overflow:hidden; }
+  .net { position:absolute; left:50%; top:0; bottom:0; border-left:3px dashed #fff; }
+  .score { position:absolute; top:10px; width:100%; display:flex;
+           justify-content:space-around; color:#fff; font-size:40px; }
+  .paddle { position:absolute; width:10px; height:80px; background:#fff;
+            border-radius:5px; }
+  .left  { left:15px;  top:140px; animation: l 2s ease-in-out infinite alternate; }
+  .right { right:15px; top:140px; animation: r 2s ease-in-out infinite alternate; }
+  .ball  { position:absolute; width:16px; height:16px; background:#ffd700;
+           border-radius:50%; animation: b 2s linear infinite; }
+  @keyframes l { from{top:40px}  to{top:240px} }
+  @keyframes r { from{top:240px} to{top:40px} }
+  @keyframes b {
+    0%   { left:20px;  top:100px; }
+    25%  { left:290px; top:20px;  }
+    50%  { left:570px; top:150px; }
+    75%  { left:290px; top:330px; }
+    100% { left:20px;  top:100px; }
+  }
+</style>
+</head>
+<body>
+  <div class="court">
+    <div class="score"><span>3</span><span>5</span></div>
+    <div class="net"></div>
+    <div class="paddle left"></div>
+    <div class="paddle right"></div>
+    <div class="ball"></div>
+  </div>
+</body>
+</html>
