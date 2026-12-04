@@ -15,55 +15,162 @@
     color: #e6f1ff;
   }
 
-  /* ---------- ШАПКА ---------- */
-  .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 16px 32px;
-    background: rgba(10, 15, 30, 0.85);
-    border-bottom: 1px solid rgba(0, 255, 204, 0.15);
-    backdrop-filter: blur(8px);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    color: #00ffcc;
-    text-shadow: 0 0 12px rgba(0, 255, 204, 0.5);
-  }
-  .logo::before {
-    content: "🏓";
-    font-size: 24px;
-    filter: drop-shadow(0 0 8px #00ffcc);
-  }
+/* ---------- ШАПКА ---------- */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 14px 32px;
+  background: rgba(10, 15, 30, 0.85);
+  border-bottom: 1px solid rgba(0, 255, 204, 0.15);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #00ffcc;
+  text-shadow: 0 0 12px rgba(0, 255, 204, 0.5);
+  white-space: nowrap;
+}
+.logo::before {
+  content: "🏓";
+  font-size: 24px;
+  filter: drop-shadow(0 0 8px #00ffcc);
+}
 
-  .nav {
-    display: flex;
-    gap: 8px;
-  }
-  .nav a {
-    padding: 8px 16px;
-    color: #9fb3c8;
-    text-decoration: none;
-    font-size: 14px;
-    border-radius: 6px;
-    transition: all 0.2s;
-  }
-  .nav a:hover {
-    color: #00ffcc;
-    background: rgba(0, 255, 204, 0.08);
-  }
-  .nav a.active {
-    color: #00ffcc;
-    background: rgba(0, 255, 204, 0.12);
-  }
+.nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  justify-content: center;
+}
+.nav a {
+  padding: 8px 16px;
+  color: #9fb3c8;
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 6px;
+  transition: all 0.2s;
+  position: relative;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: #00ffcc;
+  box-shadow: 0 0 8px #00ffcc;
+  transition: all 0.25s ease;
+  transform: translateX(-50%);
+}
+.nav a:hover { color: #00ffcc; }
+.nav a:hover::after { width: 60%; }
+.nav a.active {
+  color: #00ffcc;
+  background: rgba(0, 255, 204, 0.08);
+}
+.nav a.active::after { width: 60%; }
+
+/* правый блок — поиск + кнопки */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search { position: relative; }
+.search input {
+  width: 180px;
+  padding: 8px 32px 8px 12px;
+  background: rgba(0, 255, 204, 0.06);
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  border-radius: 8px;
+  color: #e6f1ff;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.25s;
+  font-family: inherit;
+}
+.search input::placeholder { color: #64748b; }
+.search input:focus {
+  width: 220px;
+  border-color: #00ffcc;
+  box-shadow: 0 0 12px rgba(0, 255, 204, 0.3);
+  background: rgba(0, 255, 204, 0.1);
+}
+.search-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.btn-login {
+  padding: 8px 20px;
+  background: transparent;
+  border: 1px solid #00ffcc;
+  color: #00ffcc;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-login:hover {
+  background: #00ffcc;
+  color: #001a14;
+  box-shadow: 0 0 18px rgba(0, 255, 204, 0.6);
+}
+.btn-notify {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  background: rgba(0, 255, 204, 0.06);
+  border: 1px solid rgba(0, 255, 204, 0.2);
+  border-radius: 8px;
+  color: #e6f1ff;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-notify:hover {
+  border-color: #00ffcc;
+  background: rgba(0, 255, 204, 0.12);
+}
+.badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  background: #ff3b6b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(255, 59, 107, 0.7);
+}
+
+@media (max-width: 780px) {
+  .search { display: none; }
+  .nav { justify-content: flex-end; }
+}
 
   /* ---------- ОСНОВНАЯ ОБЛАСТЬ ---------- */
   .main {
@@ -177,15 +284,28 @@
 <body>
 
   <!-- ШАПКА -->
-  <header class="header">
-    <div class="logo">PING PONG ARENA</div>
-    <nav class="nav">
-      <a href="#" class="active">Игра</a>
-      <a href="#">Правила</a>
-      <a href="#">Рекорды</a>
-      <a href="#">О проекте</a>
-    </nav>
-  </header>
+<header class="header">
+  <div class="logo">PING PONG ARENA</div>
+
+  <nav class="nav">
+    <a href="#" class="active">Игра</a>
+    <a href="#">Правила</a>
+    <a href="#">Рекорды</a>
+    <a href="#">О проекте</a>
+  </nav>
+
+  <div class="header-actions">
+    <div class="search">
+      <input type="text" placeholder="Поиск..." aria-label="Поиск">
+      <span class="search-icon">🔍</span>
+    </div>
+    <button class="btn-login">Войти</button>
+    <button class="btn-notify" aria-label="Уведомления">
+      🔔
+      <span class="badge">3</span>
+    </button>
+  </div>
+</header>
 
   <!-- ОСНОВНАЯ ОБЛАСТЬ -->
   <main class="main">
