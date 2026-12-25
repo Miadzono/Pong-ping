@@ -91,12 +91,28 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Визуал
     startBtn.disabled = true;
+
     startBtn.textContent = 'Играем!';
     startBtn.classList.add('is-playing');
     if (title) title.textContent = 'МАТЧ ИДЁТ';
 
     // Поле
     createGameField();
+
+    startBtn.textContent = 'Загрузка...';
+    startBtn.classList.add('is-loading');
+
+
+    // Меняем заголовок арены
+    if (title) title.textContent = 'МАТЧ СКОРО НАЧНЁТСЯ';
+
+    
+    setTimeout(() => {
+      startBtn.classList.remove('is-loading');
+      startGame();
+    }, 800);
+  });
+
 
     // Слушатели клавиатуры
     document.addEventListener('keydown', onKeyDown);
