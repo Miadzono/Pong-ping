@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
   startBtn.addEventListener('click', () => {
     startBtn.textContent = 'Загрузка...';
     startBtn.classList.add('is-loading');
-
+    
     setTimeout(() => {
       startBtn.classList.remove('is-loading');
       startGame();
