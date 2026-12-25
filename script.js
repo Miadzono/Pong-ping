@@ -27,9 +27,18 @@ document.addEventListener('DOMContentLoaded', () => {
     startBtn.disabled = true;
     startBtn.textContent = 'Загрузка...';
     startBtn.classList.add('is-loading');
+<<<<<<< HEAD
 
     // Меняем заголовок арены
     if (title) title.textContent = 'МАТЧ СКОРО НАЧНЁТСЯ';
+=======
+    
+    setTimeout(() => {
+      startBtn.classList.remove('is-loading');
+      startGame();
+    }, 800);
+  });
+>>>>>>> 72209a3 (просто)
 
     // Имитация загрузки (потом тут будет запуск игры)
     setTimeout(() => {
